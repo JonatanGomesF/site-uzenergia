@@ -1,0 +1,225 @@
+/* Estilos Gerais */
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 80%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* Removendo estilos gerais de h1 para evitar conflito com o main-title */
+h2, h3 {
+    font-weight: 700;
+    color: #1a237e; /* Azul Escuro */
+    text-align: center;
+}
+
+
+/* Efeito de Scroll */
+.hidden {
+    opacity: 0;
+    transform: translateX(-50px); /* Começa 50px fora da tela, à esquerda */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateX(0); /* Move para a posição original, no centro */
+}
+
+/* Seção de Destaque (Hero) */
+.hero {
+    margin-bottom: -80px;
+    height: 70vh; /* Altura do cabeçalho com a logo de fundo */
+    width: 100%;
+    background-image: url('imagens/desenhologo.png'); /* Sua logo como fundo */
+    background-size: cover;
+    background-position: center top 60%;
+    background-repeat: no-repeat;
+     background-attachment: fixed;
+         /* Adicionando uma transição para suavizar o movimento */
+    transition: background-position 0.5s ease-out;
+    position: relative; /* Necessário para o overlay */
+    overflow: hidden;
+    display: flex; /* Para posicionar o overlay se usado */
+    justify-content: center;
+   
+    align-items: center;
+}
+
+/* Overlay para a imagem de fundo, se precisar escurecer para o texto principal */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+   
+    /* Remova ou ajuste esta linha se a sua logo P&B não precisar de escurecimento */
+}
+
+/* Efeito de Parallax para imagens de seção */
+.image-parallax {
+    background-image: url('imagens/quemSomos.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Essencial para o efeito Parallax */
+    background-repeat: no-repeat;
+    height: 80vh; /* Altura da seção da imagem. Você pode ajustar este valor. */
+    width: 100%;
+}
+
+/* Efeito de Parallax para a imagem da seção de equipamentos */
+.equipment-image-parallax {
+    background-image: url('imagens/placa2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Essencial para o efeito Parallax */
+    background-repeat: no-repeat;
+    height: 80vh; /* Altura da seção. Ajuste este valor se precisar */
+    width: 100%;
+}
+/* Removido: .hero h1 e .hero p não são mais necessários aqui */
+/* .hero h1 { display: none; } */ 
+/* .hero p { display: none; } */ 
+
+/* Estilo para o H1 principal abaixo do cabeçalho */
+.main-title {
+    font-size: 3.5em; /* Tamanho da fonte grande */
+    color: #1a237e; /* Cor do texto (um azul escuro) */
+    text-transform: uppercase; /* Deixa o texto em letras maiúsculas */
+    letter-spacing: 4px; /* Espaçamento entre as letras */
+    text-align: center; /* Centraliza o texto */
+    padding: 40px 0 20px 0; /* Espaçamento acima e abaixo */
+    margin: 0; /* Remove margens padrão do h1 */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); /* Sombra mais suave */
+    background-color: #f9f9f9; /* Um leve fundo para o título */
+    border-bottom: 2px solid #fdd835; /* Uma linha amarela abaixo */
+}
+
+
+/* Seções de Conteúdo */
+.content-section {
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.content-section:nth-of-type(odd) {
+    background-color: #fff;
+}
+
+.content-section:nth-of-type(even) {
+    background-color: #f9f9f9;
+}
+
+.content-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+.content-section p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.example {
+    background: #e3f2fd; /* Azul Claro */
+    border-left: 5px solid #1a237e;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.example h3 {
+    margin-top: 0;
+    color: #0d47a1; /* Azul Médio */
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    display: inline-block; /* Para centralizar a lista */
+}
+
+ul li {
+    background: #e8f5e9; /* Verde Claro */
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-align: center;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+ul li:hover {
+    transform: translateX(10px);
+}
+
+/* Botão de Chamada para Ação (CTA) */
+.cta {
+    padding: 80px 0;
+    background-color: #fff; /* Verde */
+    text-align: center;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #35fdaa; /* Amarelo */
+    color: #1a237e;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* Novo estilo para o rodapé (footer) */
+footer {
+    background-color: #1a237e; /* Azul Escuro */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+footer a {
+    color: #fdd835; /* Amarelo */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5em;
+        letter-spacing: 2px;
+    }
+
+    .content-section h2 {
+        font-size: 2em;
+    }
+}
